@@ -1,0 +1,9 @@
+procs:
+  backend:
+    cmd: ["npm", "run", "dev"]
+    cwd: "<CONFIG_DIR>/repos/backend"
+    stop: SIGTERM
+  frontend:
+    cmd: ["npm", "run", "dev"]
+    cwd: "<CONFIG_DIR>/repos/frontend"
+    stop: SIGTERM

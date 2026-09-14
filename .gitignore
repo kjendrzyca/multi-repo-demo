@@ -1,0 +1,6 @@
+node_modules/
+repos/
+.demo/
+repositories.local.json
+.agent-data/
+worktrees/

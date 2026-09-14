@@ -1,0 +1,4 @@
+{
+  "frontend": "../demo-frontend",
+  "backend": "../demo-backend"
+}
