@@ -440,4 +440,3 @@ In monorepos, each app may have its own plans directory (e.g., `apps/web/docs/ex
 - **PR closed without merging**: The plan stays in `completed/`. If work resumes, move it back to the active plans folder and update the `Progress` section.
 - **Plan spans multiple PRs**: Keep the plan in the active folder until the final PR. Reference intermediate PRs in the `Progress` section, then move it to `completed/` on the final PR.
 - **Reopening abandoned work**: Move the plan from `abandoned/` back to the active plans folder and update the `Progress` section to reflect the restart.
-
