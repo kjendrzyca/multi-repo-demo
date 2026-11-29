@@ -10,9 +10,9 @@ Each repo has independent status, commits, branches, and remotes. A parent commi
 
 `setup.sh` is the entry point in every parent checkout. It dispatches to `scripts/main-setup.sh` in the main checkout and `scripts/worktree-setup.sh` elsewhere, under a shared setup lock. Do not invoke the inner scripts directly.
 
-Main setup clones each dependency once. Relative sources in `repositories.json` are relative to the main parent checkout. An optional ignored `repositories.local.json` in that main checkout replaces the source map for local paths or future Git URLs. No credentials belong in either file. Source overrides must contain both `frontend` and `backend` entries.
+Main setup clones the frontend and backend once from the GitHub URLs in `repositories.json`. Both repositories require access through your Git credentials. Work on their code in `repos/frontend` and `repos/backend`.
 
-The initial sibling source repos and the prepared clones have different working directories. Choose where to edit deliberately: later demo work happens in `repos/frontend` and `repos/backend`. Those clones do not automatically update their source repos. Before future GitHub publication, choose the authoritative commits and explicitly update origins; do not assume local source repos include work done in clones.
+For local development or forks, an optional ignored `repositories.local.json` in the main parent checkout replaces the source map. Include both `frontend` and `backend` entries; relative paths resolve from that checkout. Do not put credentials in either file. Setup checks existing clone origins and stops if they differ from the configured sources; it does not change remotes automatically.
 
 Linked setup reads the existing main clones and creates child worktrees. It does not fetch or pull. New branches start at each clone's local `main`. Existing branches are reused without reset; if already checked out elsewhere, setup stops. A dirty matching checkout is preserved. Existing unrelated directories, wrong branches, and symlink destinations are rejected rather than overwritten.
 

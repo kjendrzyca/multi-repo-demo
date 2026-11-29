@@ -1,4 +1,4 @@
 {
-  "frontend": "../demo-frontend",
-  "backend": "../demo-backend"
+  "frontend": "https://github.com/kjendrzyca/multi-repo-demo-frontend.git",
+  "backend": "https://github.com/kjendrzyca/multi-repo-demo-backend.git"
 }

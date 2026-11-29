@@ -27,6 +27,10 @@ function fixture(t) {
     cpSync(join(source, file), join(main, file), { recursive: true });
   }
   initialize(main);
+  writeFileSync(join(main, 'repositories.local.json'), JSON.stringify({
+    frontend: '../demo-frontend',
+    backend: '../demo-backend',
+  }) + '\n');
   return { directory, main };
 }
 function setup(cwd) {
