@@ -10,7 +10,7 @@ Each repo has independent status, commits, branches, and remotes. A parent commi
 
 `setup.sh` is the entry point in every parent checkout. It dispatches to `scripts/main-setup.sh` in the main checkout and `scripts/worktree-setup.sh` elsewhere, under a shared setup lock. Do not invoke the inner scripts directly.
 
-Main setup clones the frontend and backend once from the GitHub SSH URLs in `repositories.json`. Both repositories require an SSH key configured for a GitHub account with access. Work on their code in `repos/frontend` and `repos/backend`.
+Main setup clones the frontend and backend once from the GitHub SSH URLs in `repositories.json`. Both repositories are public; SSH cloning requires a key registered with GitHub. Work on their code in `repos/frontend` and `repos/backend`.
 
 For local development or forks, an optional ignored `repositories.local.json` in the main parent checkout replaces the source map. Include both `frontend` and `backend` entries; relative paths resolve from that checkout. Do not put credentials in either file. Setup checks existing clone origins and stops if they differ from the configured sources; it does not change remotes automatically.
 

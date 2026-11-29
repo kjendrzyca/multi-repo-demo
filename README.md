@@ -11,7 +11,7 @@ Browser -> Vite + React -> /api proxy -> Express -> in-memory tasks
 
 Requires Git, Bash, Node.js 22.12+ and npm on macOS or Linux. The locally pinned mprocs package is installed by setup; no global installation is needed.
 
-You need access to all three private GitHub repositories: `multi-repo-demo`, `multi-repo-demo-frontend`, and `multi-repo-demo-backend`. Configure an SSH key for your GitHub account before setup; do not put private keys or tokens in the repository.
+All three repositories are public. Setup uses SSH, so configure an SSH key for your GitHub account before running it; do not put private keys or tokens in the repository.
 
 Clone only the parent repository. Setup clones the frontend and backend for you:
 
